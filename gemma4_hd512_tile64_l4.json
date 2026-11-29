@@ -1,0 +1,203 @@
+{
+  "timestamp_utc": "2026-11-27T03:00:41.466924+00:00",
+  "gpu": "NVIDIA L4",
+  "sm": "sm_89",
+  "smem_per_block_kb": 99.0,
+  "torch_version": "2.14.1+cu130",
+  "geometry": {
+    "B": 1,
+    "Hq": 16,
+    "Hkv": 2,
+    "head_dim": 512
+  },
+  "benchmarks": [
+    {
+      "seq_len": 1024,
+      "tiles": {
+        "flex_default": {
+          "ms": null,
+          "mb": null,
+          "err": "InductorError: OutOfMemoryError: out of resource: triton_tem_fused_flex_attention_0 Required: 102400 Hardware limit:101376 Reducing block sizes or `num_stages` may help.",
+          "parity": null
+        },
+        "flex_64x64_s1": {
+          "ms": null,
+          "mb": null,
+          "err": "InductorError: RuntimeError: No valid triton configs. OutOfMemoryError: out of resource: triton_tem_fused_flex_attention_0 Required: 139264 Hardware limit:101376 Reducing bloc",
+          "parity": null
+        },
+        "flex_32x32_s1": {
+          "ms": 0.654,
+          "mb": 16.1,
+          "err": null,
+          "parity": 0.003906
+        },
+        "flex_32x16_s1": {
+          "ms": 0.662,
+          "mb": 16.1,
+          "err": null,
+          "parity": 0.007812
+        },
+        "flex_16x32_s1": {
+          "ms": 0.755,
+          "mb": 16.1,
+          "err": null,
+          "parity": 0.003906
+        },
+        "flex_16x16_s1": {
+          "ms": 0.883,
+          "mb": 16.1,
+          "err": null,
+          "parity": 0.007812
+        }
+      },
+      "sdpa_ms": 0.7675,
+      "sdpa_mb": 80.0,
+      "sdpa_err": null,
+      "best_flex_tile": "flex_32x32_s1",
+      "best_flex_ms": 0.654,
+      "best_vs_sdpa_speedup_x": 1.17
+    },
+    {
+      "seq_len": 2048,
+      "tiles": {
+        "flex_default": {
+          "ms": null,
+          "mb": null,
+          "err": "skipped (SMEM OOM at S=1024)",
+          "parity": null
+        },
+        "flex_64x64_s1": {
+          "ms": null,
+          "mb": null,
+          "err": "skipped (SMEM OOM at S=1024)",
+          "parity": null
+        },
+        "flex_32x32_s1": {
+          "ms": 3.037,
+          "mb": 32.2,
+          "err": null,
+          "parity": 0.003906
+        },
+        "flex_32x16_s1": {
+          "ms": 2.7468,
+          "mb": 32.2,
+          "err": null,
+          "parity": 0.007812
+        },
+        "flex_16x32_s1": {
+          "ms": 3.5094,
+          "mb": 32.2,
+          "err": null,
+          "parity": 0.003906
+        },
+        "flex_16x16_s1": {
+          "ms": 4.1609,
+          "mb": 32.2,
+          "err": null,
+          "parity": 0.007812
+        }
+      },
+      "sdpa_ms": 2.9004,
+      "sdpa_mb": 160.0,
+      "sdpa_err": null,
+      "best_flex_tile": "flex_32x16_s1",
+      "best_flex_ms": 2.7468,
+      "best_vs_sdpa_speedup_x": 1.06
+    },
+    {
+      "seq_len": 4096,
+      "tiles": {
+        "flex_default": {
+          "ms": null,
+          "mb": null,
+          "err": "skipped (SMEM OOM at S=1024)",
+          "parity": null
+        },
+        "flex_64x64_s1": {
+          "ms": null,
+          "mb": null,
+          "err": "skipped (SMEM OOM at S=1024)",
+          "parity": null
+        },
+        "flex_32x32_s1": {
+          "ms": 10.0978,
+          "mb": 64.5,
+          "err": null,
+          "parity": 0.007812
+        },
+        "flex_32x16_s1": {
+          "ms": 10.9788,
+          "mb": 64.5,
+          "err": null,
+          "parity": 0.007812
+        },
+        "flex_16x32_s1": {
+          "ms": 12.9734,
+          "mb": 64.5,
+          "err": null,
+          "parity": 0.007812
+        },
+        "flex_16x16_s1": {
+          "ms": 15.6025,
+          "mb": 64.5,
+          "err": null,
+          "parity": 0.007812
+        }
+      },
+      "sdpa_ms": 11.3912,
+      "sdpa_mb": 320.0,
+      "sdpa_err": null,
+      "best_flex_tile": "flex_32x32_s1",
+      "best_flex_ms": 10.0978,
+      "best_vs_sdpa_speedup_x": 1.13
+    },
+    {
+      "seq_len": 8192,
+      "tiles": {
+        "flex_default": {
+          "ms": null,
+          "mb": null,
+          "err": "skipped (SMEM OOM at S=1024)",
+          "parity": null
+        },
+        "flex_64x64_s1": {
+          "ms": null,
+          "mb": null,
+          "err": "skipped (SMEM OOM at S=1024)",
+          "parity": null
+        },
+        "flex_32x32_s1": {
+          "ms": 38.9133,
+          "mb": 129.0,
+          "err": null,
+          "parity": 0.003906
+        },
+        "flex_32x16_s1": {
+          "ms": 41.084,
+          "mb": 129.0,
+          "err": null,
+          "parity": 0.007812
+        },
+        "flex_16x32_s1": {
+          "ms": 51.0302,
+          "mb": 129.0,
+          "err": null,
+          "parity": 0.003906
+        },
+        "flex_16x16_s1": {
+          "ms": 61.7254,
+          "mb": 129.0,
+          "err": null,
+          "parity": 0.007812
+        }
+      },
+      "sdpa_ms": 43.0904,
+      "sdpa_mb": 640.0,
+      "sdpa_err": null,
+      "best_flex_tile": "flex_32x32_s1",
+      "best_flex_ms": 38.9133,
+      "best_vs_sdpa_speedup_x": 1.11
+    }
+  ]
+}

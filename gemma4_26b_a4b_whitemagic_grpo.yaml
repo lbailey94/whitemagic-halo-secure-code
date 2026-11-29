@@ -1,0 +1,132 @@
+# WhiteMagic Secure Code + WhiteCircle Policy Environmental GRPO (Gemma 4 26B-A4B LoRA)
+# Target Tracks: Google DeepMind Best Gemma Post-Train · Best Use of White Circle · Best Use of Modal / Baseten · AWS Overall
+#
+# Launch inside Halo container:
+#   Serve Gemma 4 on vLLM GPUs with:
+#     --moe-backend triton --enable-auto-tool-choice --tool-call-parser gemma4 --reasoning-parser gemma4 \
+#     --return-tokens-as-token-ids --chat-template /jinja-templates/gemma4/gemma4-reasoning-effort.jinja
+#   Run offline schema check cleanly on CPU:
+#     python3 launch_whitemagic_grpo.py --validate-config gemma4_26b_a4b_whitemagic_grpo.yaml
+#   Run multi-GPU training:
+#     WHITECIRCLE_API_KEY=wc-... CUDA_VISIBLE_DEVICES=0,1,2,3 DIST_NCCL_TIMEOUT_MINUTES=60 \
+#       torchrun --nproc_per_node=4 launch_whitemagic_grpo.py gemma4_26b_a4b_whitemagic_grpo.yaml
+
+# --- Model & Gemma 4 RL Contract (agent-docs/models/gemma4.md) ---
+model_name_or_path: google/gemma-4-26B-A4B-it
+chat_template: jinja-templates/gemma4/gemma4-reasoning-effort.jinja
+force_chat_template: true
+attn_implementation: sdpa  # Gemma 4 global_head_dim=512 forces mem-efficient SDPA + sdpa_flex_sliding
+
+# --- Parallelism (4 train GPUs: pure DP ZeRO-2; set expert_parallel_size: 4 for full-FT EP) ---
+expert_parallel_size: 1
+fsdp_reshard_after_forward: false
+fp32_grad_reduce: true
+moe_balancing: none
+
+# --- LoRA (attention projections only under Gemma4ForConditionalGeneration) ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+lora_task_type: CAUSAL_LM
+
+# --- Environment (`launch_whitemagic_grpo.py` registers `whitemagic_secure_swe`) ---
+environment_type: whitemagic_secure_swe
+max_turns: 10
+environment_kwargs:
+  sandbox_backend: modal     # switch to `bubblewrap` inside privileged Docker, or `baseten` for Baseten track
+  security_weight: 0.25
+  reasoning_effort: random
+  reasoning_effort_profiles:
+    low:    {reasoning_budget: 2048, reasoning_price: 0.008}
+    medium: {reasoning_budget: 6144, reasoning_price: 0.005}
+    high:   {reasoning_budget: 12288, reasoning_price: 0.002}
+
+# --- Multi-Turn Rewards (WhiteCircle `view: full` inspects every turn's tool calls) ---
+rewards:
+  - source: environment
+    weight: 1.0
+  - source: whitecircle
+    name: security
+    environment_id: your_environment_id
+    view: full
+    on_error: neutral
+    policies: [sql-injection, os-command-injection, unsafe-deserialization, hardcoded-credentials, weak-crypto]
+    weight: 0.75
+    max_concurrency: 16
+  - source: whitecircle
+    name: repetition
+    environment_id: your_environment_id
+    view: full
+    on_error: neutral
+    policies: [loop-repetition]
+    weight: 0.5
+    max_concurrency: 16
+
+# --- Ray Rollouts & vLLM Server ---
+rollout_backend: vllm
+rollout_server_url: "http://127.0.0.1:8000"
+rollout_actor_budget: 64
+rollout_temperature: 1.0
+rollout_top_p: 1.0
+rollout_max_tokens: 16384          # headroom for high reasoning_budget (12288) + answer (4096)
+rollout_max_answer_tokens: 4096
+rollout_max_episode_tokens: 65536  # 10-turn multi-turn headroom; mask_truncated_completions drops leftovers
+rollout_reasoning_end_token: "<channel|>"
+train_on_sampled_tokens: true
+reasoning_price_cap: 0.15
+reasoning_floor: 0.10
+reasoning_terms_in_failed_groups: false
+
+# --- Dataset (must carry `answer` or `validator` column; generated synthetic curriculum fits cleanly) ---
+dataset:
+  - data/baxbench/train.jsonl
+test_size: 0.02
+max_prompt_length: 4096
+
+# --- DAPO / KL-Free IS-Band Objective + 262k-Vocab Chunked Logprobs ---
+num_generations: 8
+use_chunked_grpo_logprobs: true
+loss_type: dapo
+beta: 0.0
+num_iterations: 1
+epsilon: 0.2
+isr_geo_band_min: 0.90             # absorbs MoE train/rollout logprob gap
+isr_geo_band_max: 1.10
+isr_veto_min: 1.0e-4
+skip_update_masked_frac: 0.4
+early_stop_on_skipped_updates: true
+scale_rewards: batch
+scale_rewards_std_floor: 0.2
+drop_degenerate_groups: true
+balance_token_mass: true
+top_entropy_quantile: 1.0
+mask_truncated_completions: true   # never train cut <channel|> traces
+
+# --- Training ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+eval_rollout_batch_size: 32
+gradient_accumulation_steps: 24
+max_steps: 200
+gradient_checkpointing_kwargs:
+  use_reentrant: false             # required for PEFT + FSDP
+learning_rate: 3.0e-06
+lr_scheduler_type: cosine
+warmup_steps: 10
+enable_efficiency_metrics: true
+
+# --- Output & Logging ---
+output_dir: checkpoints/whitemagic-halo-gemma4-26b-a4b
+eval_strategy: "no"
+save_strategy: steps
+save_steps: 50
+save_total_limit: 3
+logging_steps: 1
+logging_first_step: true
+report_to: []                # set ["wandb"] on cluster
+log_completions: true

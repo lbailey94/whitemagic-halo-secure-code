@@ -1,0 +1,26 @@
+{
+  "timestamp_utc": "2026-11-27T02:04:39.719343+00:00",
+  "gpu": "NVIDIA L4",
+  "geometry": {
+    "n_layers": 30,
+    "n_tokens": 4096,
+    "hidden_dim": 3840,
+    "num_experts": 128,
+    "top_k": 8,
+    "total_layer_token_pairs": 122880
+  },
+  "bf16_router_vs_fp32_ref": {
+    "topk_set_mismatch_pct": 3.46,
+    "topk_ordered_mismatch_pct": 18.45,
+    "max_weight_diff": 6e-06,
+    "per_layer_ms": 0.2123
+  },
+  "fp32_hook_vs_fp32_ref": {
+    "topk_set_mismatch_pct": 0.0,
+    "max_weight_diff": 0.0,
+    "per_layer_ms": 0.821,
+    "delta_ms_per_layer": 0.6087,
+    "delta_ms_30_layers": 18.261
+  },
+  "hidden_states_dtype_preserved": "torch.bfloat16"
+}

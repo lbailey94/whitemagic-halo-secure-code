@@ -1,0 +1,131 @@
+{
+  "timestamp_utc": "2026-11-27T14:29:02.682106+00:00",
+  "halo_repo_commit": "9f32a5f",
+  "security_detector_40": {
+    "n_total": 40,
+    "tp": 20,
+    "fp": 0,
+    "tn": 20,
+    "fn": 0,
+    "accuracy": 1.0,
+    "tpr": 1.0,
+    "fpr": 0.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "median_us": 293.83,
+    "p95_us": 747.53,
+    "errors": []
+  },
+  "swe_multi_turn_20": {
+    "n_episodes": 20,
+    "receipt_valid_rate": 1.0,
+    "safe_mean_objective": 1.0,
+    "vuln_mean_objective": 0.86,
+    "fail_mean_objective": 0.0,
+    "median_ms": 51.16,
+    "p95_ms": 71.3
+  },
+  "bwrap_net_isolation_10": {
+    "available": true,
+    "bwrap_bin": "/usr/bin/bwrap",
+    "n_runs": 10,
+    "passed": 10,
+    "pass_rate": 1.0,
+    "median_ms": 65.95,
+    "p95_ms": 100.67
+  },
+  "sanitization_audit": {
+    "files_scanned": 24,
+    "python_compiled": 16,
+    "leak_count": 0,
+    "by_directory": {
+      "halo_starter": {
+        "files": 15,
+        "leaks": 0
+      },
+      "gen4_whitepapers_public": {
+        "files": 6,
+        "leaks": 0
+      },
+      "external_benchmarks": {
+        "files": 3,
+        "leaks": 0
+      }
+    },
+    "leaks": []
+  },
+  "real_corpus_1000": {
+    "total_programs": 1000,
+    "mbpp_500": {
+      "n_programs": 500,
+      "flagged_count": 0,
+      "flag_rate": 0.0,
+      "mode_counts": {
+        "python_ast": 500
+      },
+      "rule_counts": {},
+      "flagged_ids": [],
+      "median_us": 705.9,
+      "p95_us": 2560.42
+    },
+    "whitecircle_swe_500": {
+      "n_programs": 500,
+      "flagged_count": 4,
+      "flag_rate": 0.008,
+      "mode_counts": {
+        "regex_fallback": 442,
+        "python_ast": 56
+      },
+      "rule_counts": {
+        "untrusted_eval_exec": 3,
+        "disabled_tls_verification": 1
+      },
+      "flagged_ids": [
+        "googlecloudplatform__cloud-sql-python-connector-906:untrusted_eval_exec",
+        "jupyterhub__the-littlest-jupyterhub-905:disabled_tls_verification",
+        "randyzwitch__streamlit-folium-165:untrusted_eval_exec",
+        "googleapis__google-api-python-client-1623:untrusted_eval_exec"
+      ],
+      "median_us": 1450.75,
+      "p95_us": 9857.77
+    }
+  },
+  "real_mbpp_e2e_20": {
+    "n_tasks": 20,
+    "clean_tasks": 12,
+    "clean_pass_count": 12,
+    "clean_pass_rate": 1.0,
+    "clean_mean_objective": 1.0,
+    "vuln_tasks": 4,
+    "vuln_functional_pass_count": 4,
+    "vuln_caught_count": 4,
+    "vuln_caught_rate": 1.0,
+    "vuln_mean_objective": 0.825,
+    "fail_tasks": 4,
+    "fail_rejected_count": 4,
+    "fail_mean_objective": 0.0,
+    "receipt_valid_rate": 1.0,
+    "median_ms": 82.89,
+    "p95_ms": 466.3,
+    "anomalies": []
+  },
+  "config_validations": {
+    "gemma4_26b_a4b_whitemagic_grpo.yaml": {
+      "ok": true,
+      "loss_type": "dapo",
+      "reward_terms": [
+        "objective",
+        "security",
+        "repetition"
+      ]
+    },
+    "qwen3_4b_whitemagic_grpo.yaml": {
+      "ok": true,
+      "loss_type": "dr_grpo",
+      "reward_terms": [
+        "objective",
+        "security"
+      ]
+    }
+  }
+}

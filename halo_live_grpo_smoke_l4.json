@@ -1,0 +1,47 @@
+{
+  "timestamp_utc": "2026-11-28T18:05:16.563803+00:00",
+  "gpu": "NVIDIA L4",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "env_registry_name": "whitemagic_secure_swe",
+  "total_episodes": 48,
+  "receipts_verified": "48/48",
+  "total_elapsed_sec": 1005.3,
+  "steps": [
+    {
+      "step": 1,
+      "episodes": 16,
+      "active_adv_episodes": 12,
+      "mean_objective": 0.5548,
+      "sandbox_pass_rate": 0.5625,
+      "mean_security_score": 0.9781,
+      "total_cwe_findings": 1,
+      "receipt_valid_rate": 1.0,
+      "pg_loss": -0.00569,
+      "elapsed_sec": 334.1
+    },
+    {
+      "step": 2,
+      "episodes": 16,
+      "active_adv_episodes": 4,
+      "mean_objective": 0.6875,
+      "sandbox_pass_rate": 0.6875,
+      "mean_security_score": 1.0,
+      "total_cwe_findings": 0,
+      "receipt_valid_rate": 1.0,
+      "pg_loss": -0.00375,
+      "elapsed_sec": 313.0
+    },
+    {
+      "step": 3,
+      "episodes": 16,
+      "active_adv_episodes": 0,
+      "mean_objective": 0.75,
+      "sandbox_pass_rate": 0.75,
+      "mean_security_score": 1.0,
+      "total_cwe_findings": 0,
+      "receipt_valid_rate": 1.0,
+      "pg_loss": 0.0,
+      "elapsed_sec": 319.4
+    }
+  ]
+}

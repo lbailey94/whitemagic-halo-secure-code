@@ -1,0 +1,133 @@
+{
+  "timestamp_utc": "2026-11-28T16:35:14.383733+00:00",
+  "gpu": "NVIDIA L4",
+  "torch": "2.14.1+cu130",
+  "triton": "3.8.0",
+  "elapsed_sec": 32.66,
+  "parity": {
+    "fp32": {
+      "loss_ref": 9.438252,
+      "loss_fused": 9.438254,
+      "loss_abs_diff": 2e-06,
+      "dhidden_max_diff": 0.0,
+      "dweight_max_diff": 0.0,
+      "padded_tail_grad_max": 0.0,
+      "passed": true
+    },
+    "bf16": {
+      "loss_ref": 9.439074,
+      "loss_fused": 9.438394,
+      "loss_abs_diff": 0.00068,
+      "dhidden_max_diff": 1.5e-05,
+      "dweight_max_diff": 6.1e-05,
+      "padded_tail_grad_max": 0.0,
+      "passed": true
+    }
+  },
+  "benchmarks": [
+    {
+      "name": "Gemma-4-26B-A4B (V=262144, D=2816, softcap=30)",
+      "v_full": 262144,
+      "v_eff": 262144,
+      "d_model": 2816,
+      "rows": [
+        {
+          "tokens": 1024,
+          "chunk_size": 1024,
+          "eager_oom": false,
+          "eager_ms": 179.75,
+          "fused_ms": 114.54,
+          "speedup": 1.57,
+          "eager_peak_extra_mib": 4485.5,
+          "fused_peak_extra_mib": 3339.0,
+          "vram_saved_pct": 25.6
+        },
+        {
+          "tokens": 2048,
+          "chunk_size": 1024,
+          "eager_oom": false,
+          "eager_ms": 333.33,
+          "fused_ms": 209.59,
+          "speedup": 1.59,
+          "eager_peak_extra_mib": 7563.0,
+          "fused_peak_extra_mib": 3350.0,
+          "vram_saved_pct": 55.7
+        },
+        {
+          "tokens": 4096,
+          "chunk_size": 1024,
+          "eager_oom": true,
+          "eager_ms": null,
+          "fused_ms": 405.22,
+          "speedup": null,
+          "eager_peak_extra_mib": null,
+          "fused_peak_extra_mib": 3372.0,
+          "vram_saved_pct": null
+        },
+        {
+          "tokens": 8192,
+          "chunk_size": 1024,
+          "eager_oom": true,
+          "eager_ms": null,
+          "fused_ms": 799.81,
+          "speedup": null,
+          "eager_peak_extra_mib": null,
+          "fused_peak_extra_mib": 3416.0,
+          "vram_saved_pct": null
+        }
+      ]
+    },
+    {
+      "name": "Inkling-2 (V=131072->128256, D=2048, softcap=30)",
+      "v_full": 131072,
+      "v_eff": 128256,
+      "d_model": 2048,
+      "rows": [
+        {
+          "tokens": 1024,
+          "chunk_size": 1024,
+          "eager_oom": false,
+          "eager_ms": 71.39,
+          "fused_ms": 42.41,
+          "speedup": 1.68,
+          "eager_peak_extra_mib": 2021.1,
+          "fused_peak_extra_mib": 1282.5,
+          "vram_saved_pct": 36.5
+        },
+        {
+          "tokens": 2048,
+          "chunk_size": 1024,
+          "eager_oom": false,
+          "eager_ms": 134.1,
+          "fused_ms": 76.66,
+          "speedup": 1.75,
+          "eager_peak_extra_mib": 3526.0,
+          "fused_peak_extra_mib": 1290.5,
+          "vram_saved_pct": 63.4
+        },
+        {
+          "tokens": 4096,
+          "chunk_size": 1024,
+          "eager_oom": false,
+          "eager_ms": 262.57,
+          "fused_ms": 148.65,
+          "speedup": 1.77,
+          "eager_peak_extra_mib": 6540.0,
+          "fused_peak_extra_mib": 1306.5,
+          "vram_saved_pct": 80.0
+        },
+        {
+          "tokens": 8192,
+          "chunk_size": 1024,
+          "eager_oom": false,
+          "eager_ms": 520.26,
+          "fused_ms": 288.6,
+          "speedup": 1.8,
+          "eager_peak_extra_mib": 13484.0,
+          "fused_peak_extra_mib": 1338.5,
+          "vram_saved_pct": 90.1
+        }
+      ]
+    }
+  ]
+}

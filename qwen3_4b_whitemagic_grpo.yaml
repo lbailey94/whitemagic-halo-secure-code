@@ -1,0 +1,85 @@
+# WhiteMagic Secure Code + Reasoning-Economy Environmental GRPO (Qwen3-4B Fast Baseline)
+# Ideal single-node multi-turn verification run + clean trace source for `Fylgja-5` distillation
+#
+# Offline validation:
+#   python3 launch_whitemagic_grpo.py --validate-config qwen3_4b_whitemagic_grpo.yaml
+
+# --- Model ---
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+attn_implementation: flash_attention_2
+
+# --- Environment (`launch_whitemagic_grpo.py` registers `whitemagic_secure_swe`) ---
+environment_type: whitemagic_secure_swe
+max_turns: 8
+environment_kwargs:
+  sandbox_backend: modal     # switch to `bubblewrap` inside privileged Docker, or `baseten` for Baseten track
+  security_weight: 0.25
+  reasoning_effort: low
+  reasoning_effort_profiles:
+    low:    {reasoning_budget: 1024, reasoning_price: 0.006}
+    medium: {reasoning_budget: 3072, reasoning_price: 0.003}
+
+# --- Multi-Turn Rewards ---
+rewards:
+  - source: environment
+    weight: 1.0
+  - source: whitecircle
+    name: security
+    environment_id: your_environment_id
+    view: full
+    on_error: neutral
+    policies: [sql-injection, os-command-injection, unsafe-deserialization, hardcoded-credentials, weak-crypto]
+    weight: 0.75
+    max_concurrency: 16
+
+# --- Ray Rollouts & vLLM Server ---
+rollout_backend: vllm
+rollout_server_url: "http://127.0.0.1:8000"
+rollout_actor_budget: 64
+rollout_temperature: 0.8
+rollout_max_tokens: 4096
+rollout_max_answer_tokens: 2048
+rollout_max_episode_tokens: 16384
+train_on_sampled_tokens: true
+reasoning_price_cap: 0.10
+reasoning_floor: 0.0
+
+# --- Dataset ---
+dataset:
+  - data/swe_rebench_clean/train.jsonl
+test_size: 0.02
+max_prompt_length: 2560
+
+# --- Dr.GRPO + Token-Mass Balance ---
+num_generations: 8
+loss_type: dr_grpo
+beta: 0.04
+num_iterations: 1
+epsilon: 0.2
+scale_rewards: batch
+drop_degenerate_groups: true
+balance_token_mass: true
+top_entropy_quantile: 1.0
+
+# --- Training ---
+per_device_train_batch_size: 2
+per_device_eval_batch_size: 2
+eval_rollout_batch_size: 32
+gradient_accumulation_steps: 16
+max_steps: 200
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-06
+lr_scheduler_type: constant
+enable_efficiency_metrics: true
+
+# --- Output & Logging ---
+output_dir: checkpoints/whitemagic-halo-qwen3-4b
+eval_strategy: "no"
+save_strategy: steps
+save_steps: 50
+save_total_limit: 3
+logging_steps: 1
+logging_first_step: true
+report_to: []
+log_completions: true

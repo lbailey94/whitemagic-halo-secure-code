@@ -1,0 +1,128 @@
+{
+  "timestamp_utc": "2026-11-27T08:00:08.732946+00:00",
+  "gpu": "NVIDIA L4",
+  "architecture": "8L Transformer (d=512, H=8, FFN=1536, ~25.3M params, byte-level code/doc LM)",
+  "steps": 600,
+  "bs": 32,
+  "seq_len": 256,
+  "train_bytes": 411891,
+  "val_bytes": 45766,
+  "arms": {
+    "bf16": {
+      "mode": "bf16",
+      "bpw": 16.0,
+      "params": 27533824,
+      "steps": 600,
+      "elapsed_sec": 53.31,
+      "train_tok_per_sec": 92200.3,
+      "final_val_loss": 2.5922,
+      "final_val_ppl": 13.3586,
+      "final_val_acc_pct": 31.43,
+      "checkpoints": [
+        {
+          "step": 150,
+          "val_loss": 3.5673,
+          "val_ppl": 35.421,
+          "val_acc_pct": 22.32
+        },
+        {
+          "step": 300,
+          "val_loss": 2.8465,
+          "val_ppl": 17.2266,
+          "val_acc_pct": 28.25
+        },
+        {
+          "step": 450,
+          "val_loss": 2.6764,
+          "val_ppl": 14.5327,
+          "val_acc_pct": 29.85
+        },
+        {
+          "step": 600,
+          "val_loss": 2.5922,
+          "val_ppl": 13.3586,
+          "val_acc_pct": 31.43
+        }
+      ]
+    },
+    "per_tensor": {
+      "mode": "per_tensor",
+      "bpw": 1.585,
+      "params": 27533824,
+      "steps": 600,
+      "elapsed_sec": 82.7,
+      "train_tok_per_sec": 59434.1,
+      "final_val_loss": 2.7323,
+      "final_val_ppl": 15.3677,
+      "final_val_acc_pct": 29.98,
+      "checkpoints": [
+        {
+          "step": 150,
+          "val_loss": 3.3941,
+          "val_ppl": 29.7874,
+          "val_acc_pct": 27.95
+        },
+        {
+          "step": 300,
+          "val_loss": 3.0281,
+          "val_ppl": 20.6576,
+          "val_acc_pct": 27.25
+        },
+        {
+          "step": 450,
+          "val_loss": 2.7822,
+          "val_ppl": 16.1537,
+          "val_acc_pct": 29.36
+        },
+        {
+          "step": 600,
+          "val_loss": 2.7323,
+          "val_ppl": 15.3677,
+          "val_acc_pct": 29.98
+        }
+      ]
+    },
+    "group128": {
+      "mode": "group128",
+      "bpw": 1.71,
+      "params": 27533824,
+      "steps": 600,
+      "elapsed_sec": 83.02,
+      "train_tok_per_sec": 59205.0,
+      "final_val_loss": 2.7297,
+      "final_val_ppl": 15.3284,
+      "final_val_acc_pct": 29.95,
+      "checkpoints": [
+        {
+          "step": 150,
+          "val_loss": 3.4816,
+          "val_ppl": 32.512,
+          "val_acc_pct": 25.43
+        },
+        {
+          "step": 300,
+          "val_loss": 2.9307,
+          "val_ppl": 18.7413,
+          "val_acc_pct": 27.76
+        },
+        {
+          "step": 450,
+          "val_loss": 2.7907,
+          "val_ppl": 16.2921,
+          "val_acc_pct": 28.86
+        },
+        {
+          "step": 600,
+          "val_loss": 2.7297,
+          "val_ppl": 15.3284,
+          "val_acc_pct": 29.95
+        }
+      ]
+    }
+  },
+  "summary": {
+    "ppl_delta_group128_vs_per_tensor": -0.0393,
+    "acc_delta_group128_vs_per_tensor_pts": -0.03,
+    "bf16_ppl_gap_recovered_pct": 2.0
+  }
+}
